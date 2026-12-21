@@ -147,6 +147,9 @@ jobs:
 
   deploy:
     name: "Deploy"
+    concurrency:
+      group: terraform-deployment
+      queue: max
     needs:
       - build
       - dotnet-build

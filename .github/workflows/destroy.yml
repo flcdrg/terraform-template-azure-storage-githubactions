@@ -25,6 +25,9 @@ env:
 jobs:
   build:
     name: "Destroy"
+    concurrency:
+      group: terraform-deployment
+      queue: max
     runs-on: ubuntu-latest
 
     # Use the Bash shell regardless whether the GitHub Actions runner is ubuntu-latest, macos-latest, or windows-latest
